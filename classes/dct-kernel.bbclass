@@ -273,6 +273,11 @@ python do_dct_to_dts () {
         ker_dts_macro_file_write.write_text(re.sub("ETHOSU_NPU_STATUS .*", "ETHOSU_NPU_STATUS \"okay\"", ker_dts_macro_file_write.read_text()))
     if bb.utils.contains('DISTRO_FEATURES', 'apss-cpufreq', True, False, d):
         ker_dts_macro_file_write.write_text(re.sub("CPUFREQ_STATUS .*", "CPUFREQ_STATUS \"okay\"", ker_dts_macro_file_write.read_text()))
+    if bb.utils.contains('DISTRO_FEATURES', 'apss-pm', True, False, d):
+            ker_dts_macro_file_write.write_text(re.sub("M55_HP_MHU0_TX_STATUS .*", "M55_HP_MHU0_TX_STATUS \"disabled\"", ker_dts_macro_file_write.read_text()))
+            ker_dts_macro_file_write.write_text(re.sub("M55_HP_MHU1_TX_STATUS .*", "M55_HP_MHU1_TX_STATUS \"disabled\"", ker_dts_macro_file_write.read_text()))
+            ker_dts_macro_file_write.write_text(re.sub("M55_HP_MHU0_RX_STATUS .*", "M55_HP_MHU0_RX_STATUS \"disabled\"", ker_dts_macro_file_write.read_text()))
+            ker_dts_macro_file_write.write_text(re.sub("M55_HP_MHU1_RX_STATUS .*", "M55_HP_MHU1_RX_STATUS \"disabled\"", ker_dts_macro_file_write.read_text()))
     # MIPI CSI and CPI both take the sensor named by CAMERA_SENSOR.
     # serial_camera.dtsi includes ENSEMBLE_CAMERA_SENSOR_DTSI.
     sensor = (d.getVar('CAMERA_SENSOR') or '').strip().lower()
